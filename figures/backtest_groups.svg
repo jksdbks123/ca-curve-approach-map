@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" font-family="system-ui, sans-serif" font-size="12">
+<rect width="820" height="350" fill="#ffffff"/>
+<text x="14" y="22" font-size="14" font-weight="600" fill="#191919">What happened in 2021-2025, against what each method said in 2020</text>
+<text x="14" y="40" fill="#666666">Crashes per site in five years. Sites grouped by what was known at the end of 2020.</text>
+<rect x="270" y="50" width="22" height="10" rx="2" fill="#257de0"/><text x="298" y="59" fill="#191919">what happened</text>
+<rect x="400" y="47" width="3" height="16" fill="#191919"/><text x="409" y="59" fill="#191919">blend said</text>
+<circle cx="498" cy="55" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/><text x="508" y="59" fill="#191919">model alone said</text>
+<line x1="270.0" y1="70" x2="270.0" y2="304" stroke="#e3e3e3"/>
+<text x="270.0" y="320" text-anchor="middle" fill="#666666">0</text>
+<line x1="353.92857142857144" y1="70" x2="353.92857142857144" y2="304" stroke="#e3e3e3"/>
+<text x="353.92857142857144" y="320" text-anchor="middle" fill="#666666">0.5</text>
+<line x1="437.8571428571429" y1="70" x2="437.8571428571429" y2="304" stroke="#e3e3e3"/>
+<text x="437.8571428571429" y="320" text-anchor="middle" fill="#666666">1</text>
+<line x1="521.7857142857142" y1="70" x2="521.7857142857142" y2="304" stroke="#e3e3e3"/>
+<text x="521.7857142857142" y="320" text-anchor="middle" fill="#666666">1.5</text>
+<line x1="605.7142857142858" y1="70" x2="605.7142857142858" y2="304" stroke="#e3e3e3"/>
+<text x="605.7142857142858" y="320" text-anchor="middle" fill="#666666">2</text>
+<line x1="689.6428571428571" y1="70" x2="689.6428571428571" y2="304" stroke="#e3e3e3"/>
+<text x="689.6428571428571" y="320" text-anchor="middle" fill="#666666">2.5</text>
+<text x="260" y="89" text-anchor="end" fill="#191919">Looks high on paper,</text>
+<text x="260" y="104" text-anchor="end" fill="#666666">0 crashes in 2016-2020 (2,249 sites)</text>
+<path d="M270,82 h95.70714285714286 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-95.70714285714286 z" fill="#257de0"><title>Looks high on paper, 0 crashes in 2016-2020: 0.594 per site happened; blend said 0.591; model alone said 1.158</title></path>
+<rect x="367.7035714285714" y="77" width="3" height="30" fill="#191919"/>
+<circle cx="464.37857142857143" cy="92" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="476.37857142857143" y="96" fill="#191919">0.59</text>
+<text x="260" y="135" text-anchor="end" fill="#191919">Looks high on paper,</text>
+<text x="260" y="150" text-anchor="end" fill="#666666">1 crash (1,169 sites)</text>
+<path d="M270,128 h168.05357142857144 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-168.05357142857144 z" fill="#257de0"><title>Looks high on paper, 1 crash: 1.025 per site happened; blend said 1.004; model alone said 1.241</title></path>
+<rect x="437.02857142857147" y="123" width="3" height="30" fill="#191919"/>
+<circle cx="478.3107142857143" cy="138" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="490.3107142857143" y="142" fill="#191919">1.02</text>
+<text x="260" y="181" text-anchor="end" fill="#191919">Looks high on paper,</text>
+<text x="260" y="196" text-anchor="end" fill="#666666">2 or more crashes (1,357 sites)</text>
+<path d="M270,174 h406.24285714285713 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-406.24285714285713 z" fill="#257de0"><title>Looks high on paper, 2 or more crashes: 2.444 per site happened; blend said 2.54; model alone said 1.495</title></path>
+<rect x="694.8571428571429" y="169" width="3" height="30" fill="#191919"/>
+<circle cx="520.9464285714287" cy="184" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="708.3571428571429" y="188" fill="#191919">2.44</text>
+<text x="260" y="227" text-anchor="end" fill="#191919">Looks ordinary,</text>
+<text x="260" y="242" text-anchor="end" fill="#666666">0 crashes (35,828 sites)</text>
+<path d="M270,220 h21.0107142857143 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-21.0107142857143 z" fill="#257de0"><title>Looks ordinary, 0 crashes: 0.149 per site happened; blend said 0.134; model alone said 0.204</title></path>
+<rect x="290.99285714285713" y="215" width="3" height="30" fill="#191919"/>
+<circle cx="304.24285714285713" cy="230" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="316.24285714285713" y="234" fill="#191919">0.15</text>
+<text x="260" y="273" text-anchor="end" fill="#191919">Looks ordinary,</text>
+<text x="260" y="288" text-anchor="end" fill="#666666">2 or more crashes (1,806 sites)</text>
+<path d="M270,266 h217.40357142857147 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-217.40357142857147 z" fill="#257de0"><title>Looks ordinary, 2 or more crashes: 1.319 per site happened; blend said 1.418; model alone said 0.423</title></path>
+<rect x="506.5214285714286" y="261" width="3" height="30" fill="#191919"/>
+<circle cx="341.00357142857143" cy="276" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="520.0214285714286" y="280" fill="#191919">1.32</text>
+<text x="270" y="342" fill="#666666">State average: 0.33 per site. Everything in the method was fitted on 2016-2020 only.</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" font-family="system-ui, sans-serif" font-size="12">
+<rect width="820" height="316" fill="#ffffff"/>
+<text x="14" y="22" font-size="14" font-weight="600" fill="#191919">The same curve, driven from its two sides</text>
+<text x="14" y="40" fill="#666666">Lane departures arriving from the longer straight, for each one arriving from a straight under 100 m.</text>
+<circle cx="256" cy="55" r="5" fill="#257de0"/><text x="268" y="59" fill="#191919">ratio, left and right curves balanced, grade difference held at zero</text>
+<line x1="250.0" y1="66" x2="250.0" y2="270" stroke="#e3e3e3"/>
+<text x="250.0" y="286" text-anchor="middle" fill="#666666">0.6×</text>
+<line x1="302.22222222222223" y1="66" x2="302.22222222222223" y2="270" stroke="#e3e3e3"/>
+<text x="302.22222222222223" y="286" text-anchor="middle" fill="#666666">0.8×</text>
+<line x1="354.44444444444446" y1="66" x2="354.44444444444446" y2="270" stroke="#666666" stroke-dasharray="4 3"/>
+<text x="354.44444444444446" y="286" text-anchor="middle" fill="#666666">1×</text>
+<line x1="406.6666666666667" y1="66" x2="406.6666666666667" y2="270" stroke="#e3e3e3"/>
+<text x="406.6666666666667" y="286" text-anchor="middle" fill="#666666">1.2×</text>
+<line x1="458.8888888888889" y1="66" x2="458.8888888888889" y2="270" stroke="#e3e3e3"/>
+<text x="458.8888888888889" y="286" text-anchor="middle" fill="#666666">1.4×</text>
+<line x1="511.11111111111114" y1="66" x2="511.11111111111114" y2="270" stroke="#e3e3e3"/>
+<text x="511.11111111111114" y="286" text-anchor="middle" fill="#666666">1.6×</text>
+<line x1="563.3333333333335" y1="66" x2="563.3333333333335" y2="270" stroke="#e3e3e3"/>
+<text x="563.3333333333335" y="286" text-anchor="middle" fill="#666666">1.8×</text>
+<line x1="615.5555555555555" y1="66" x2="615.5555555555555" y2="270" stroke="#e3e3e3"/>
+<text x="615.5555555555555" y="286" text-anchor="middle" fill="#666666">2×</text>
+<line x1="667.7777777777778" y1="66" x2="667.7777777777778" y2="270" stroke="#e3e3e3"/>
+<text x="667.7777777777778" y="286" text-anchor="middle" fill="#666666">2.2×</text>
+<line x1="720.0" y1="66" x2="720.0" y2="270" stroke="#e3e3e3"/>
+<text x="720.0" y="286" text-anchor="middle" fill="#666666">2.4×</text>
+<text x="240" y="85" text-anchor="end" fill="#191919">longer side 100–200 m</text>
+<text x="240" y="100" text-anchor="end" fill="#666666">4,595 curves</text>
+<line x1="346.6111111111111" y1="88" x2="406.6666666666667" y2="88" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>100-200 m: 1.09× (95% range 0.97–1.2), 3,158 crashes from the longer side, 3,006 from the shorter</title></line>
+<circle cx="377.94444444444446" cy="88" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="416.6666666666667" y="92" fill="#191919">1.09×</text>
+<text x="240" y="125" text-anchor="end" fill="#191919">longer side 200–300 m</text>
+<text x="240" y="140" text-anchor="end" fill="#666666">1,654 curves</text>
+<line x1="388.3888888888889" y1="128" x2="474.55555555555554" y2="128" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>200-300 m: 1.27× (95% range 1.13–1.46), 1,432 crashes from the longer side, 1,158 from the shorter</title></line>
+<circle cx="424.94444444444446" cy="128" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="484.55555555555554" y="132" fill="#191919">1.27×</text>
+<text x="240" y="165" text-anchor="end" fill="#191919">longer side 300–500 m</text>
+<text x="240" y="180" text-anchor="end" fill="#666666">983 curves</text>
+<line x1="411.8888888888889" y1="168" x2="524.1666666666666" y2="168" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>300-500 m: 1.42× (95% range 1.22–1.65), 891 crashes from the longer side, 618 from the shorter</title></line>
+<circle cx="464.1111111111111" cy="168" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="534.1666666666666" y="172" fill="#191919">1.42×</text>
+<text x="240" y="205" text-anchor="end" fill="#191919">longer side 500–800 m</text>
+<text x="240" y="220" text-anchor="end" fill="#666666">445 curves</text>
+<line x1="414.5" y1="208" x2="599.8888888888889" y2="208" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>500-800 m: 1.53× (95% range 1.23–1.94), 446 crashes from the longer side, 267 from the shorter</title></line>
+<circle cx="492.83333333333337" cy="208" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="609.8888888888889" y="212" fill="#191919">1.53×</text>
+<text x="240" y="245" text-anchor="end" fill="#191919">longer side over 800 m</text>
+<text x="240" y="260" text-anchor="end" fill="#666666">430 curves</text>
+<line x1="380.5555555555556" y1="248" x2="550.2777777777778" y2="248" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>>800 m: 1.38× (95% range 1.1–1.75), 317 crashes from the longer side, 262 from the shorter</title></line>
+<circle cx="453.6666666666667" cy="248" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="560.2777777777778" y="252" fill="#191919">1.38×</text>
+<text x="250" y="308" fill="#666666">Dashed line: no difference between the two sides. Bars: 95% range, from re-drawing whole curves.</text>
+</svg>

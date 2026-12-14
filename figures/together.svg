@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 416" font-family="system-ui, sans-serif" font-size="12">
+<rect width="820" height="416" fill="#ffffff"/>
+<text x="14" y="22" font-size="14" font-weight="600" fill="#191919">A long straight and a downhill, together</text>
+<text x="14" y="40" fill="#666666">Each comparison is the same curve from its two sides; each is then split by the other feature.</text>
+<circle cx="306" cy="55" r="5" fill="#257de0"/><text x="318" y="59" fill="#191919">ratio, left and right curves balanced</text>
+<line x1="300.0" y1="66" x2="300.0" y2="370" stroke="#e3e3e3"/>
+<text x="300.0" y="386" text-anchor="middle" fill="#666666">0.6×</text>
+<line x1="357.3333333333333" y1="66" x2="357.3333333333333" y2="370" stroke="#666666" stroke-dasharray="4 3"/>
+<text x="357.3333333333333" y="386" text-anchor="middle" fill="#666666">1×</text>
+<line x1="414.6666666666667" y1="66" x2="414.6666666666667" y2="370" stroke="#e3e3e3"/>
+<text x="414.6666666666667" y="386" text-anchor="middle" fill="#666666">1.4×</text>
+<line x1="472.0" y1="66" x2="472.0" y2="370" stroke="#e3e3e3"/>
+<text x="472.0" y="386" text-anchor="middle" fill="#666666">1.8×</text>
+<line x1="529.3333333333334" y1="66" x2="529.3333333333334" y2="370" stroke="#e3e3e3"/>
+<text x="529.3333333333334" y="386" text-anchor="middle" fill="#666666">2.2×</text>
+<line x1="586.6666666666666" y1="66" x2="586.6666666666666" y2="370" stroke="#e3e3e3"/>
+<text x="586.6666666666666" y="386" text-anchor="middle" fill="#666666">2.6×</text>
+<line x1="644.0" y1="66" x2="644.0" y2="370" stroke="#e3e3e3"/>
+<text x="644.0" y="386" text-anchor="middle" fill="#666666">3×</text>
+<line x1="701.3333333333333" y1="66" x2="701.3333333333333" y2="370" stroke="#e3e3e3"/>
+<text x="701.3333333333333" y="386" text-anchor="middle" fill="#666666">3.4×</text>
+<rect x="8" y="74" width="804" height="22" fill="#f4f5f7"/><text x="14" y="90" font-weight="600" fill="#191919">Long straight (300 m or more) against short (under 100 m), when…</text>
+<text x="290" y="115" text-anchor="end" fill="#191919">both sides flatter than 3%</text>
+<text x="290" y="130" text-anchor="end" fill="#666666">931 curves</text>
+<line x1="371.6666666666667" y1="118" x2="429.0" y2="118" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>both sides flatter than 3%: 1.28× (95% range 1.1–1.5), 719 against 550 crashes</title></line>
+<circle cx="397.4666666666667" cy="118" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>both sides flatter than 3%: 1.28× (95% range 1.1–1.5), 719 against 550 crashes</title></circle>
+<text x="439.0" y="122" fill="#191919">1.28×</text>
+<text x="290" y="155" text-anchor="end" fill="#191919">long side also downhill, 3% or steeper</text>
+<text x="290" y="170" text-anchor="end" fill="#666666">278 curves</text>
+<line x1="449.06666666666666" y1="158" x2="709.9333333333333" y2="158" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>long side also downhill, 3% or steeper: 2.36× (95% range 1.64–3.46), 332 against 130 crashes</title></line>
+<circle cx="552.2666666666667" cy="158" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>long side also downhill, 3% or steeper: 2.36× (95% range 1.64–3.46), 332 against 130 crashes</title></circle>
+<text x="719.9333333333333" y="162" fill="#191919">2.36×</text>
+<text x="290" y="195" text-anchor="end" fill="#191919">long side climbs, 3% or steeper</text>
+<text x="290" y="210" text-anchor="end" fill="#666666">319 curves</text>
+<line x1="337.26666666666665" y1="198" x2="424.7" y2="198" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>long side climbs, 3% or steeper: 1.14× (95% range 0.86–1.47), 274 against 228 crashes</title></line>
+<circle cx="377.4" cy="198" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>long side climbs, 3% or steeper: 1.14× (95% range 0.86–1.47), 274 against 228 crashes</title></circle>
+<text x="434.7" y="202" fill="#191919">1.14×</text>
+<rect x="8" y="224" width="804" height="22" fill="#f4f5f7"/><text x="14" y="240" font-weight="600" fill="#191919">Downhill (3% or steeper) against uphill, when…</text>
+<text x="290" y="265" text-anchor="end" fill="#191919">straight on the downhill side under 100 m</text>
+<text x="290" y="280" text-anchor="end" fill="#666666">6,061 curves</text>
+<line x1="411.79999999999995" y1="268" x2="449.06666666666666" y2="268" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>straight on the downhill side under 100 m: 1.51× (95% range 1.38–1.64), 4,338 against 2,897 crashes</title></line>
+<circle cx="430.43333333333334" cy="268" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>straight on the downhill side under 100 m: 1.51× (95% range 1.38–1.64), 4,338 against 2,897 crashes</title></circle>
+<text x="459.06666666666666" y="272" fill="#191919">1.51×</text>
+<text x="290" y="305" text-anchor="end" fill="#191919">straight on the downhill side 100–300 m</text>
+<text x="290" y="320" text-anchor="end" fill="#666666">2,634 curves</text>
+<line x1="446.20000000000005" y1="308" x2="494.93333333333334" y2="308" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>straight on the downhill side 100–300 m: 1.78× (95% range 1.62–1.96), 2,581 against 1,444 crashes</title></line>
+<circle cx="469.1333333333333" cy="308" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>straight on the downhill side 100–300 m: 1.78× (95% range 1.62–1.96), 2,581 against 1,444 crashes</title></circle>
+<text x="504.93333333333334" y="312" fill="#191919">1.78×</text>
+<text x="290" y="345" text-anchor="end" fill="#191919">straight on the downhill side 300 m or more</text>
+<text x="290" y="360" text-anchor="end" fill="#666666">801 curves</text>
+<line x1="451.93333333333334" y1="348" x2="552.2666666666667" y2="348" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>straight on the downhill side 300 m or more: 1.97× (95% range 1.66–2.36), 808 against 401 crashes</title></line>
+<circle cx="496.3666666666667" cy="348" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>straight on the downhill side 300 m or more: 1.97× (95% range 1.66–2.36), 808 against 401 crashes</title></circle>
+<text x="562.2666666666667" y="352" fill="#191919">1.97×</text>
+<text x="14" y="408" fill="#666666">Dashed line: no difference between the two sides. Bars: 95% range, from re-drawing whole curves.</text>
+</svg>

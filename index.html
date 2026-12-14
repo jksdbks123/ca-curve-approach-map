@@ -1,0 +1,626 @@
+<!doctype html>
+<!-- Page template, filled by ctr/site_build.py (double-brace fields = values from the build). Layout and look are the
+     animal-collision map's (Wild Animal Collision/web/page.html): panel, phone bottom sheet, welcome card,
+     Rankings page, "How it works" sheet, basemaps. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California Curve Approach Risk</title>
+<meta name="description" content="Which curves on California&#x27;s rural two-lane state highways are most likely to see a vehicle leave its lane, and from which direction of travel? Police-reported crashes 2016–2025.">
+<meta property="og:title" content="California Curve Approach Risk">
+<meta property="og:description" content="Which curves on California&#x27;s rural two-lane state highways are most likely to see a vehicle leave its lane, and from which direction of travel? Police-reported crashes 2016–2025.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23f2c200' stroke='%23222' stroke-width='2'/%3E%3Cpath d='M12 23v-6a5 5 0 0 1 5-5h3' fill='none' stroke='%23222' stroke-width='2.4'/%3E%3C/svg%3E">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link href="app.css?v=1fec3b37f1" rel="stylesheet">
+</head>
+<body>
+<div id="map"></div>
+<div id="busyChip">Loading…</div>
+<div id="panel">
+  <button id="grab" aria-label="Expand or shrink the panel"></button>
+  <h1>California Curve Approach Risk</h1>
+  <p class="sub">Lane departures on rural two-lane curves, by direction of travel.</p>
+  <div class="disc"><span>Independent analysis of public records by a private individual; not an official product.</span> <span class="d2">A curve's place here is a model estimate, not a finding that the curve is unsafe or improperly maintained. Not for engineering, enforcement or legal use.</span> <a class="linkish" data-how="about">Full statement</a></div>
+  <div id="tabs"><button data-v="map" class="on">Map</button><button data-v="rank">Rankings</button><button data-v="find">Straights &amp; hills</button></div>
+  <div id="legend"></div>
+  <div id="detail" class="hint">Tap a curve to see its numbers.</div>
+  <details class="opts" id="opts"><summary>Map options</summary>
+    <div class="row"><label><input type="checkbox" id="showCrashes" checked> show each lane-departure crash as a dot (zoom in)</label></div>
+    <div class="row"><label><input type="checkbox" id="showQuiet" checked> ring the quiet, but high on paper curves</label></div>
+    <div class="row"><label><input type="checkbox" id="showRest" checked> show curves that are below average or unclear</label></div>
+    <div class="row hide" id="signRow"><label><input type="checkbox" id="showSigns"> show warning signs read from street photos (trial, may be gone or out of date; zoom in)</label></div>
+    <div class="row"><span class="lbl">Basemap</span> <span class="seg" id="basemap"></span></div>
+  </details>
+  <div class="foot"><a data-how="1">How it works</a> · Made by <a href="https://www.linkedin.com/in/zhihui-chen-6a8368199" target="_blank" rel="noopener">Zhihui Chen</a></div>
+</div>
+<div id="rankView">
+  <div id="rHead">
+    <h1>California Curve Approach Risk</h1>
+    <span id="rTabs"><button data-v="map">Map</button><button data-v="rank" class="on">Rankings</button><button data-v="find">Straights &amp; hills</button></span>
+    <div class="disc"><span>Independent analysis of public records by a private individual; not an official product.</span> <span class="d2">A curve's place here is a model estimate, not a finding that the curve is unsafe or improperly maintained. Not for engineering, enforcement or legal use.</span> <a class="linkish" data-how="about">Full statement</a></div>
+    <div id="rControls">
+      <span class="seg" id="rUnit"><button class="btn on" data-u="top">Highest expected</button><button class="btn" data-u="quiet">Quiet, but high on paper</button></span>
+      <label>County: <select id="rCounty"></select></label>
+      <label>Highway: <input type="search" id="rSearch" placeholder="e.g. 154" size="9"></label>
+      <label>Curve: <select id="rSharp"><option value="">any</option><option value="0">sharp (radius under 150 m)</option><option value="1">medium (150–400 m)</option><option value="2">gentle (over 400 m)</option></select></label>
+      <label>Straight before: <select id="rTan"></select></label>
+      <label class="hide" id="rSignWrap">Warning sign (trial): <select id="rSign"></select></label>
+    </div>
+  </div>
+  <div id="rBody">
+    <div id="rLead"></div>
+    <div class="rgrid">
+      <div>
+        <div id="rScatter"></div>
+        <div class="muted" id="rScatterNote"></div>
+      </div>
+      <div id="rDetail"></div>
+    </div>
+    <div id="rTable"></div>
+    <div class="row"><button class="btn hide" id="rMore"></button></div>
+    <div class="foot"><a data-how="1">How it works</a> · Made by <a href="https://www.linkedin.com/in/zhihui-chen-6a8368199" target="_blank" rel="noopener">Zhihui Chen</a></div>
+  </div>
+</div>
+<div id="findView">
+  <div id="fHead">
+    <h1>California Curve Approach Risk</h1>
+    <span id="fTabs"><button data-v="map">Map</button><button data-v="rank">Rankings</button><button data-v="find" class="on">Straights &amp; hills</button></span>
+    <div class="disc"><span>Independent analysis of public records by a private individual; not an official product.</span> <span class="d2">A curve's place here is a model estimate, not a finding that the curve is unsafe or improperly maintained. Not for engineering, enforcement or legal use.</span> <a class="linkish" data-how="about">Full statement</a></div>
+  </div>
+  <div id="fBody">
+    <h2 class="fq">Do a long straight and a downhill before a curve put more vehicles off the road?</h2>
+    <p class="lead">Yes to both, and more so together. The cleanest evidence is the same curve, compared from its two sides.</p>
+    <div class="tiles">
+      <div class="tile"><div class="num">1.42×</div>
+        <div class="what">as many lane departures arriving from a <b>straight of 300 m or more</b> as from one under 100 m</div>
+        <div class="muted">same curve, other side · 1,858 curves · likely 1.25–1.58</div></div>
+      <div class="tile"><div class="num">1.65×</div>
+        <div class="what">as many arriving <b>downhill</b> (3% or steeper) as arriving uphill</div>
+        <div class="muted">same curve, other side · 9,508 curves · likely 1.55–1.74</div></div>
+      <div class="tile"><div class="num">2.36×</div>
+        <div class="what">when the <b>long straight is also the downhill side</b></div>
+        <div class="muted">same curve, other side · 278 curves · likely 1.64–3.46</div></div>
+    </div>
+    <p class="muted">Lane departure = run-off-road or crossing the centre line, police-reported, 2016–2025, rural two-lane state
+      highways. "Likely" is a 95% range. Speed was not measured: these are counts of crashes, not of how fast anyone drove.</p>
+
+    <h2>How the comparison works</h2>
+    <p>Every curve is driven from two sides. Both sides share the curve itself: its radius, its pavement, its roadside,
+      its weather, and, as far as anyone can tell, half of its traffic each. What differs is what the driver went
+      through just before: a long straight or a short one, a descent or a climb. So the lane departures are counted
+      by direction of travel, and the two sides of the same curve are compared. No model of what a curve "should"
+      have is involved, and a curve that is simply a bad place is bad on both sides.</p>
+    <p>One thing is not the same on the two sides: the curve bends left for one direction and right for the other,
+      and drivers leave their lane about 1.46 times as often on a left curve. Every figure below counts
+      "long side sees a left curve" and "long side sees a right curve" equally, so this cancels.</p>
+
+    <h2>1. The straight before the curve</h2>
+    <p>On 1,858 curves one side has a straight of 300 m or more and the other side has less than 100 m.
+      1,654 lane departures came from the long side and 1,147 from the short side. With left and right
+      curves balanced and the grade held even, that is <b>1.42 times</b> as many (1.25–1.58).</p>
+    <div class="fig"><img src="figures/same_curve.svg" loading="lazy" alt="Ratio of lane departures from the longer straight to the shorter one, by length of the longer straight: it rises from about 1.1 at 100 to 200 m to about 1.5 at 500 to 800 m"></div>
+    <ul>
+      <li><b>The longer the straight, the wider the gap</b>, up to about 800 m: 1.09 at 100–200 m, 1.27 at
+        200–300 m, 1.42 at 300–500 m, 1.53 at 500–800 m. Beyond 800 m it reads 1.38
+        (1.10–1.75, 430 curves): too few curves to say whether it keeps growing.</li>
+      <li><b>It depends on the curve.</b> Sharp curves (radius under 150 m): 1.65. Medium (150–400 m):
+        1.42. Gentle (over 400 m): 0.96, no difference.</li>
+      <li><b>Same for both kinds of crash</b>: 1.35 for run-off-road, 1.35 for crossing the centre line.</li>
+      <li><b>Control.</b> Where both sides have about the same straight, there is no gap: 0.98 when both are
+        under 100 m, 1.02 when both are 100–300 m.</li>
+    </ul>
+
+    <h2>2. The hill before the curve</h2>
+    <p>Grade here is the slope over the last 150 m before the curve. On 9,508 curves one side arrives downhill at
+      3% or steeper while the other side climbs into the curve (typically 5.7% down against 5.5% up).
+      7,734 lane departures came from the downhill side and 4,744 from the uphill side: <b>1.65 times</b>
+      as many (1.55–1.74). The downhill side had more crashes on 2,354 curves, the uphill side on 1,355.</p>
+    <div class="fig"><img src="figures/hills.svg" loading="lazy" alt="Ratio of lane departures from the downhill side to the uphill side of the same curve: about 1.1 when both sides are nearly flat, 1.4 at 1.5 to 3 percent, 1.5 at 3 to 6 percent, 1.8 at 6 percent or steeper"></div>
+    <ul>
+      <li><b>The steeper, the wider the gap</b>: 1.40 at 1.5–3%, 1.54 at 3–6%, 1.82 at 6% or steeper.</li>
+      <li><b>It is not the straight in disguise.</b> On these curves the straight on the downhill side and the
+        one on the uphill side are typically the same length (65 m and 65 m). Keeping only curves where both straights are under
+        100 m gives 1.51 at 3–6% and 1.75 at 6% or steeper.</li>
+      <li><b>It shows on every kind of curve</b>: sharp 1.60, medium 1.74, gentle 1.49. The
+        straight, by contrast, makes no difference on gentle curves.</li>
+      <li><b>It is mostly a run-off-road effect</b>: 1.73 for run-off-road, 1.23 for crossing the centre line.</li>
+      <li><b>Stable over time</b>: 1.64 in 2016–2020, 1.63 in 2021–2025.</li>
+      <li><b>Downhill against uphill is two things at once</b>: the descent adds, and the climb on the other side
+        takes away. Comparing different curves, the ranking model puts it at 2.7% more lane departures
+        for each 1% of downhill and 6.0% fewer for each 1% of uphill.</li>
+      <li><b>Control.</b> Where both sides are flatter than 1.5%, the slightly lower side against the other reads
+        1.11 (1.02–1.20, 4,429 curves): small, as it should be, and not zero because the lower side is
+        still slightly downhill.</li>
+    </ul>
+
+    <h2>3. Together</h2>
+    <div class="fig"><img src="figures/together.svg" loading="lazy" alt="Two groups of ratios. The long-straight ratio is about 1.3 when both sides are nearly flat, about 2.4 when the long side is also downhill, about 1.1 when the long side climbs. The downhill ratio is about 1.5 with a short straight on the downhill side, 1.8 with 100 to 300 m, 2.0 with 300 m or more"></div>
+    <ul>
+      <li><b>A long straight that is also downhill is the worst case</b>: 2.36 times as many lane departures as
+        from the other side of the same curve (1.64–3.46; 332 against 130 crashes on
+        278 curves).</li>
+      <li>With both sides nearly flat, the long straight alone gives 1.28.</li>
+      <li><b>A climb takes the straight's effect away</b>: when the long side climbs into the curve, 1.14
+        (0.86–1.47), which could be no difference at all.</li>
+      <li>Seen from the hill's side: downhill against uphill is 1.51 when the straight on the downhill side
+        is under 100 m, 1.78 at 100–300 m and 1.97 at 300 m or more (801 curves).</li>
+    </ul>
+    <p>All of this is what one would expect if the thing that matters is the speed a driver carries into the curve:
+      a long straight and a descent both let it build up, and a climb takes it off. But that is a reading of the
+      pattern. <b>Speed itself is not in the data.</b></p>
+
+    <h2>What this does not show</h2>
+    <ul>
+      <li><b>Traffic by direction is assumed equal.</b> No public count splits rural two-lane traffic by direction.
+        Over ten years the two directions of a through road carry about the same, but a road to a one-way attraction
+        or a seasonal route could differ.</li>
+      <li><b>Which way a vehicle was going comes from the police report.</b> 1,783 lane departures had no
+        usable direction and are in none of these counts.</li>
+      <li><b>Nothing here knows what is installed.</b> If the long or downhill side more often has a warning sign,
+        chevrons or a rumble strip, the true gap without them would be wider than the one measured.</li>
+      <li><b>One control is not clean.</b> Where both sides have straights over 300 m of similar length, the slightly
+        longer side still shows 1.21 (1.00–1.45) where 1.0 was expected. Not explained yet.</li>
+      <li><b>These are not the multipliers behind the map.</b> The ranking compares different curves, and there a sharp
+        curve after a 300–800 m straight scores 2.2 times, well above 1.42. Curves that follow long
+        straights differ from other curves in ways no model sees. For "how much does the straight itself add", use the
+        figures on this page.</li>
+      <li>Rural two-lane state highways in California only, and only crashes the police reported.</li>
+    </ul>
+    <p><a class="linkish" data-how="1">How every number is made</a> · <a class="linkish" data-goto="rank">See the curves in the Rankings</a></p>
+    <div class="foot">Made by <a href="https://www.linkedin.com/in/zhihui-chen-6a8368199" target="_blank" rel="noopener">Zhihui Chen</a></div>
+  </div>
+</div>
+<div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="card">
+    <h1 id="wTitle">California Curve Approach Risk</h1>
+    <p>On California's rural two-lane state highways, which curves are most likely to see a vehicle
+      <b>leave its lane</b>, and from <b>which direction of travel</b>?</p>
+    <p>31,947 police-reported run-off-road and centre-line crossover crashes from 2016–2025, on 23,871 curves.
+      Every curve is looked at twice, once from each side: the straight before it, the grade into it and the way
+      it bends are different each way.</p>
+    <p>The Rankings page also lists 1,193 curves that look high on paper but have no crash on record yet.</p>
+    <div class="row2"><button class="btn go" id="wGo">Explore the map</button>
+      <a class="linkish" data-how="1">How it works</a></div>
+    <div class="fine">This is an independent statistical analysis of public
+      records by a private individual, not prepared by or for any agency. A curve's place on the map or on a list is
+      a model estimate: an average over curves that look alike, blended with the curve's own record. It is not a
+      finding that the curve is unsafe, defective or improperly maintained, or that anyone was negligent, and it
+      does not know what is already installed there (signs, rumble strips, guardrail). No warranty. Not for
+      engineering, enforcement or legal use. <a class="linkish" data-how="about">Full statement</a></div>
+  </div>
+</div>
+<div class="modal" id="how" role="dialog" aria-modal="true" aria-labelledby="hTitle">
+  <div class="card">
+    <button class="x" aria-label="Close">×</button>
+    <h1 id="hTitle" style="font-size:18px;margin:0">How it works</h1>
+    <p class="muted">The numbers behind every color and every list, where each input comes from, how the method was
+      checked, and which thresholds are judgement calls. Figures are drawn from the same data as the map. Each part
+      is written in plain words first; the boxes marked <b>The exact calculation</b> give the formulas and numbers for
+      anyone who wants to redo them.</p>
+
+    <h2 id="about">What this is, and what it is not</h2>
+    <p><b>An independent statistical analysis of public records, made by a private individual.</b> It was not
+      prepared by, for, or at the request of any government agency, and it is not part of any agency's safety
+      program, including the federal Highway Safety Improvement Program (23 U.S.C. § 148).</p>
+    <p><b>What a curve's place on the map or on a list means.</b> It is a model estimate made from past police
+      reports, traffic counts and the shape of the road. It is not a finding that the curve is unsafe, defective,
+      or improperly designed, signed or maintained, and it is not a finding that any agency or person was
+      negligent. The analysis has no information on what is installed at a curve (signs, rumble strips, guardrail,
+      surfacing) or on work done there.</p>
+    <p><b>No warranty.</b> The data and the results are provided as they are and may contain errors. Not for
+      engineering, enforcement, insurance or legal use. A decision about a road needs a field review by a qualified
+      engineer; this page is not one.</p>
+
+    <h2>In one minute</h2>
+    <ol class="steps">
+      <li><b>Curves.</b> Every curve on California's state highways is found from the Caltrans centre-line: where it
+        starts and ends, how sharp it is, which way it turns, and how long the straight before it is, separately for
+        each direction of travel. Only rural two-lane roads are kept: 23,871 curves, 47,742 directions of travel.</li>
+      <li><b>Crashes.</b> Police-reported crashes from 2016–2025 in which a vehicle ran off the road or crossed the
+        centre line are placed on a curve and on the direction the vehicle was travelling: 31,947 crashes.</li>
+      <li><b>On paper.</b> A model learns, across all curves, how many crashes go with a given shape, traffic, grade
+        and straight. Its number for a curve is "what a curve that looks like this usually has". It never sees the
+        curve's own record.</li>
+      <li><b>Blend.</b> The best estimate sits between the model's number and the curve's own record. How far it
+        leans each way is measured from the data.</li>
+      <li><b>Check.</b> The whole method was run on part of the years and compared with what happened in the rest,
+        six different ways.</li>
+    </ol>
+    <p><b>The headline of the check.</b> Curves that looked high on paper but had a clean record in 2016–2020 did
+      not stay clean: 38% had a crash in 2021–2025 (the method had said 39%), against
+      12% for other clean-record curves. That is the reason for the "Quiet, but high on paper" list.</p>
+
+    <h2>What is counted</h2>
+    <p>A <b>lane departure</b>: a single vehicle runs off the road, or a vehicle crosses the centre line into the
+      oncoming lane. California's public crash data has tick-boxes only and no written account, so a written set of
+      rules sorts the reports. A crash the record cannot settle is left out, not guessed.</p>
+    <details class="more"><summary>The exact calculation: which crashes</summary>
+      <ul>
+        <li>Counted: run-off-road and crossover crashes that the officer ticked directly, or that what was hit or
+          cited leaves little doubt about (one vehicle, a fixed object). "Possible" ones, such as a one-vehicle
+          overturn with nothing else to go on, are not counted.</li>
+        <li>In a check on rural two-lane curves, 99.9% of the crashes the rules count were lane departures,
+          and the rules found about 86% of the lane departures that exist. The check used independent
+          readers that were computer models, not people.</li>
+        <li>A crash is placed on the state-highway line nearest its reported coordinates, within 30 m.</li>
+        <li>No personal fields (names, age, gender, vehicle details) were downloaded.</li>
+      </ul>
+    </details>
+
+    <h2>One direction of travel into one curve</h2>
+    <p>A curve is two different problems depending on which way you drive it: a left curve one way is a right curve
+      the other way, downhill one way is uphill the other, and the straight before it can be 600 m on one side and
+      40 m on the other. So every curve appears twice, once per direction, and each direction gets its own crashes:
+      those where the vehicle that left its lane was travelling that way. Tap a curve and the map draws the straight
+      before it for each direction.</p>
+    <p>A crash is given to a curve if it lies inside the curve, up to 80 m past its end, or up to 30 m before its
+      start. Sharpness is used in three classes only: sharp (radius under 150 m), medium (150–400 m), gentle (over
+      400 m).</p>
+    <p class="muted">Of 23,974 curves found on rural two-lane sections, 96 are places where the route
+      turns at a junction and 7 sit on sections the federal inventory classes as freeway. They are not on
+      the map. Very tight real curves (hairpins) are.</p>
+    <details class="more"><summary>The exact calculation: finding curves</summary>
+      <ul>
+        <li>Walk along the centre-line in 5 m steps and measure how fast the heading turns. A stretch that keeps
+          turning the same way, tighter than a 1,000 m radius, and turns at least 5° in total is a curve.
+          Parts turning the same way less than 60 m apart are one curve.</li>
+        <li>Radius = length of the curve ÷ the angle it turns through (in radians). Arcs shorter than 50 m
+          have too few drawn points for a reliable radius (19% of directions); the model is told so.</li>
+        <li>The straight before a curve = the distance back to the end of the previous curve on the same line, of any
+          kind. It is "unknown" where the mapped line starts (324 directions).</li>
+        <li>A junction corner = one drawn point of the line turning more than 60°. Corners seen on aerial photos turn
+          75–110° at one point; real hairpins stay under 45°.</li>
+        <li>These thresholds were set by judgement and accepted after a hand check of two routes. They have not been
+          tuned against surveyed curves.</li>
+      </ul>
+    </details>
+
+    <h2>Which way was the vehicle going</h2>
+    <p>The police report gives a letter (N, S, E, W) for each vehicle. What a letter means on a given road is settled
+      in this order:</p>
+    <ol class="steps">
+      <li><b>The signed direction.</b> Caltrans records for every line whether it is signed northbound or eastbound
+        in the direction of increasing postmile. "N" on a northbound-signed line is the forward direction.</li>
+      <li><b>Learned letters.</b> On some routes officers write the other pair of letters (E/W on a line Caltrans
+        signs north–south). There the meaning of the letters is learned from the reports of that line. This was
+        needed on 209 lines.</li>
+      <li><b>Otherwise no direction.</b> The crash is counted for neither direction.</li>
+    </ol>
+    <p>96% of lane-departure crashes on state highways get a direction this way.</p>
+    <p><b>How we know it is right.</b> There is an independent test. On these curves a vehicle leaves its lane about
+      1.46 times as often when the curve bends left for it. So among crashes inside a curve, correct
+      directions should show about 59% "bends left for the driver", and reversed directions about
+      41%.</p>
+    <table class="tbl">
+      <tr><th>Direction came from</th><th>Crashes inside curves</th><th>Bends left for the driver</th></tr>
+      <tr><td>Signed direction</td><td>20,909</td><td>60%</td></tr>
+      <tr><td>Signed direction, where the road's compass bearing says the opposite</td><td>1,183</td><td>58%</td></tr>
+      <tr><td>Learned letters</td><td>822</td><td>57%</td></tr>
+      <tr><td>Compass bearing alone (tried, then dropped)</td><td>175</td><td>41%</td></tr>
+    </table>
+    <p>The last row is why the compass bearing is never used on its own: where it was the only thing left, it was
+      wrong more often than right.</p>
+    <details class="more"><summary>The exact calculation: direction</summary>
+      <ul>
+        <li>Learned letters: the letter that goes with the forward compass bearing in at least three quarters of five
+          or more reports on that line.</li>
+        <li>Read as shares of correct directions, the test gives about 97% for the signed direction and
+          about 85% for learned letters.</li>
+        <li>Curves where half or more of the crashes (and at least two) rest on learned letters are kept off the
+          lists (164 curves): a split like "none one way, several the other" is less trustworthy there.</li>
+      </ul>
+    </details>
+
+    <h2>Does a long straight before a curve make it worse?</h2>
+    <p>This is the question the project started from, and it has its own tool: compare the <b>same curve</b> from its
+      two sides. One side has a long straight, the other a short one, and everything else about the place is the
+      same: the radius, the pavement, the roadside, the weather.</p>
+    <p>On 1,858 curves with a straight of 300 m or more on one side and under 100 m on the other, 1,654
+      lane departures came from the long side and 1,147 from the short side. After balancing left and right
+      curves and the grade, that is <b>1.42 times</b> as many from the long side (1.25–1.58).</p>
+    <div class="fig"><img src="figures/same_curve.svg" loading="lazy" alt="Ratio of lane departures from the longer straight to the shorter one, for longer sides from 100 m to over 1,600 m: it rises from about 1.1 to about 1.5"></div>
+    <p>The gap grows with the length of the straight up to about 800 m. It shows on sharp curves (1.65 times)
+      and medium curves (1.42), and not on gentle ones (0.96).</p>
+    <details class="more"><summary>The exact calculation: same curve, two sides</summary>
+      <ul>
+        <li>Raw ratio = crashes from the long side ÷ crashes from the short side = 1,654 ÷ 1,147 = 1.44.
+          Traffic is taken as equal from both sides.</li>
+        <li>Two things still differ between the two sides. The bend is a left curve for one and a right curve for the
+          other, and drivers leave their lane more often on left curves. And one side climbs into the curve while the
+          other descends. A model on each curve's pair of counts holds both even: 1.42.</li>
+        <li>Ranges are 95%, from re-drawing whole curves 2,000 times, so a handful of bad curves cannot fake a narrow
+          range.</li>
+        <li>Open question: where both sides have a straight over 300 m of similar length, the slightly longer side
+          still shows 1.21 (1.00–1.45), where 1.0 was expected. This is not explained yet.</li>
+        <li>Entering downhill against uphill, same curve: 1.54 times at 3–6% and 1.82 times at 6% or steeper
+          (the "Straights &amp; hills" page has the whole comparison).</li>
+      </ul>
+    </details>
+
+    <h2>What a curve looks like on paper</h2>
+    <p>"Where are crashes most likely?" is a different question, and it needs a different tool: a model that compares
+      <b>different</b> curves. It is told the traffic, the shape of the curve, which way it turns for the driver, the
+      grade into it and the length of the straight before it, and learns from all 47,742 directions how many
+      lane departures go with each. It is never told a curve's own crash record.</p>
+    <table class="tbl">
+      <tr><th>Feature</th><th>Times as many crashes</th><th>Range</th></tr>
+      <tr><td>Driver sees a left curve (against a right curve)</td><td>1.46</td><td>1.41–1.51</td></tr><tr><td>Radius halved</td><td>1.49</td><td>1.41–1.58</td></tr><tr><td>Curve twice as long</td><td>1.59</td><td>1.50–1.67</td></tr><tr><td>Curve turns through 100° more</td><td>1.35</td><td>1.15–1.59</td></tr><tr><td>Each 1% of downhill into the curve (up to 12%)</td><td>1.027</td><td>1.017–1.037</td></tr><tr><td>Each 1% of uphill into the curve (up to 12%)</td><td>0.94</td><td>0.93–0.95</td></tr><tr><td>Traffic doubled: crashes per vehicle</td><td>0.81</td><td>0.80–0.83</td></tr><tr><td>Radius read from an arc under 50 m (uncertain)</td><td>0.69</td><td>0.63–0.76</td></tr>
+    </table>
+    <div class="fig"><img src="figures/tangent_model.svg" loading="lazy" alt="Model multipliers for the straight before the curve, in three panels: they rise steeply for sharp curves, moderately for medium curves, hardly for gentle curves"></div>
+    <p>This model is good at predicting and bad at explaining. Its number for a sharp curve after a 300–800 m straight
+      is 2.2 times, far above the 1.42 from the same-curve comparison, because curves that follow
+      long straights differ from other curves in ways the model cannot see (an isolated curve on a fast road is not
+      like one in the middle of a winding stretch). For a ranking that does not matter: a sign that points at risk is
+      useful whether or not it is the cause. But <b>do not read the model's numbers as effects of the road feature.</b></p>
+    <p><b>Traffic</b> is taken year by year from the federal highway inventory, which publishes 7 of the ten
+      years for California; the others are filled from the years on either side. The two directions are assumed to
+      carry half each: no public source splits rural two-lane traffic by direction.</p>
+    <p><b>Grade</b> is the slope over the last 150 m before the curve, from the national elevation model. That model
+      shows bare ground, so on a bridge it reads the creek bed: readings on or next to a state-highway bridge are
+      dropped.</p>
+    <details class="more"><summary>The exact calculation: the model, traffic and grade</summary>
+      <ul>
+        <li>Negative binomial regression (NB2), log link, offset = log(entering vehicles in millions), with entering
+          vehicles = sum over the years of vehicles a day ÷ 2 × 365.</li>
+        <li>Predictors: log(mean vehicles a day ÷ 2,000); log(radius ÷ 200) and its square, radius clipped to
+          20–1,500 m; turn angle ÷ 100 (capped at 180°); log(curve length ÷ 100), clipped to 20–800 m; a flag for
+          uncertain radius; left curve as seen by the driver; class of the straight (under 100, 100–200, 200–300,
+          300–800, over 800 m) × sharpness class; flags for an unknown straight and for a straight not entirely on
+          rural two-lane road; downhill % and uphill % over the last 150 m (each clipped to 0–12), with a flag for
+          unknown grade. No county terms.</li>
+        <li>Ranges are 95% and allow for the two directions of one curve not being independent.</li>
+        <li>Straight before the curve, against a straight under 100 m:
+          <table class="tbl"><tr><th>Straight</th><th>Sharp</th><th>Medium</th><th>Gentle</th></tr><tr><td>100–200 m</td><td>1.38</td><td>1.08</td><td>1.04</td></tr><tr><td>200–300 m</td><td>1.82</td><td>1.20</td><td>0.97</td></tr><tr><td>300–800 m</td><td>2.22</td><td>1.42</td><td>1.10</td></tr><tr><td>over 800 m</td><td>3.25</td><td>1.88</td><td>1.32</td></tr></table></li>
+        <li>Traffic: years 2018, 2019, 2020, 2022, 2023, 2024, 2025 are published. Each is looked up at the curve's position on the map (nearest
+          section of the same route within 40 m), which found a value for 98.5%–99.7% of curves. A value more than
+          three times away from 2023 at the same spot is not believed (49 to 496 curves, depending on the year). On
+          these roads traffic was 4.5% above 2023 in 2018 and 2.7% below it in 2020.</li>
+        <li>Grade: six elevation readings over the 150 m before the curve. Readings on a bridge or within 20 m of one
+          are dropped (8,695 bridges placed on the lines); the grade is then taken from the rest if at least
+          four remain over 90 m, otherwise it is "unknown". Of the 47,742 directions, 1,572 had a
+          bridge in the last 150 m: 971 got a grade from the remaining readings, 601 became unknown.
+          A grade steeper than 15% is also treated as unknown (28 directions). Tunnels are not in the bridge list.</li>
+      </ul>
+    </details>
+
+    <h2>Blending the model with the record</h2>
+    <p>Two things are known about a curve: what curves like it usually have (the model), and what it actually had
+      (the record). Neither is the truth. The model misses everything it was not told about: the shoulder, the
+      pavement, the signs, the view through the curve. The record is partly luck: on roads this quiet, most curves
+      record nothing in ten years whatever their real risk.</p>
+    <p>The best estimate sits between the two. Where it sits depends on one question: <b>when a curve departs from the
+      model, how much of that departure lasts?</b> If departures were pure luck they would vanish in the next period,
+      and the model should be trusted completely. If they lasted fully, the record should be trusted completely.</p>
+    <p>This is measured, not assumed, by comparing odd years with even years: luck in one set has nothing to do with
+      luck in the other, so whatever carries over is real. Three things came out. The lasting part is large: shape,
+      traffic and grade are roughly half the story. It is larger where the model expects little. And the two
+      directions of a curve share about a third of it, so a curve's other direction is real evidence about it.</p>
+    <details class="more"><summary>The exact calculation: the blend</summary>
+      <ul>
+        <li>For the two directions i = 1, 2 of a curve, true level = μ<sub>i</sub> × θ<sub>i</sub>, with μ the model's
+          expectation for the record period and (log θ<sub>1</sub>, log θ<sub>2</sub>) following a two-dimensional
+          normal distribution with E[θ] = 1, Var[θ<sub>i</sub>] = α<sub>i</sub>, Cov[θ<sub>1</sub>, θ<sub>2</sub>] =
+          ρ√(α<sub>1</sub>α<sub>2</sub>). Crashes are Poisson given the level.</li>
+        <li>The distribution of θ<sub>1</sub> given both records is computed on a 101 × 101 grid over ±6 standard
+          deviations. Best estimate = its mean × μ. The range = its 10% and 90% points × μ. Chance of at least one
+          crash in a new period = 1 − E[exp(−μ′θ)], with μ′ the model's expectation for that period.</li>
+        <li>α depends on the model's expectation per year m: α(m) = exp(−0.495 − 0.511 ln m), clipped to
+          0.2–8. That is 1.98 where the model expects one crash in ten years and 0.61 where it expects ten.
+          ρ = 0.364.</li>
+        <li>Both come from the odd and even years: for year sets a and b, Σ(y<sub>a</sub> − μ<sub>a</sub>)(y<sub>b</sub>
+          − μ<sub>b</sub>) ÷ Σ μ<sub>a</sub>μ<sub>b</sub> estimates α; the same sum across the two directions of a curve
+          estimates ρα. α is computed in ten groups of equal information, ordered by m, and a straight line is fitted
+          to log α against log m.</li>
+        <li>Why not the textbook formula (the Highway Safety Manual's): it assumes the hidden differences between
+          sites follow a shape that piles many sites up near zero risk. For high-on-paper curves with a clean record it
+          predicted 0.45 crashes in the next five years; 0.59 happened, and the shape used here said
+          0.59.</li>
+        <li>The lasting part also fades: measured between single years it is about 1.55 one year apart and
+          about 1.05 seven to nine years apart (measured on an earlier build). The method does not model the
+          fading.</li>
+      </ul>
+    </details>
+
+    <h2>A worked example</h2>
+    <p>SR-154, Santa Barbara County, postmile 27.13: a medium curve (radius about 225 m, turning 96°), about 14,500 vehicles
+      a day. Number 1 on the quiet list.</p>
+    <table class="tbl">
+      <tr><th></th><th>Southeast-bound</th><th>Northwest-bound</th></tr>
+      <tr><td>Driver sees</td><td>left curve</td><td>right curve</td></tr>
+      <tr><td>Straight before the curve</td><td>345 m</td><td>55 m</td></tr>
+      <tr><td>Grade into the curve</td><td>4.3% downhill</td><td>3.4% uphill</td></tr>
+      <tr><td>Model alone expects, ten years</td><td>8.3</td><td>2.9</td></tr>
+      <tr><td>Recorded, ten years</td><td><b>0</b></td><td><b>11</b></td></tr>
+      <tr><td>Best estimate, ten years</td><td><b>3.15</b> (1.6–5.0)</td><td><b>8.09</b> (5.1–11.8)</td></tr>
+      <tr><td>Chance of at least one crash in the next ten years</td><td>92%</td><td>100%</td></tr>
+    </table>
+    <div class="fig"><img src="figures/worked_example.svg" loading="lazy" alt="Worked example: one direction has no recorded crash although the model expects about eight; the other recorded eleven although the model expects about three; each estimate sits between"></div>
+    <p>Southeast-bound is everything the study says is bad: long straight, downhill, left curve. The model expects
+      8.3 crashes and none was recorded. The estimate does not believe the zero: it says 3.15,
+      4.7 times the state average of 0.67. It does not believe the model either. And it is pulled up
+      by the other direction's 11 crashes, which say something at this place is worse than its shape suggests.</p>
+    <p class="muted">It is still one place. Go and look before believing it.</p>
+
+    <h2>The check: fit on some years, look at the others</h2>
+    <p>Everything in the method was computed again using 2016–2020 only. Its statements were then compared with
+      2021–2025, which it had not seen. "Looks high on paper" means the model's highest tenth.</p>
+    <div class="fig"><img src="figures/backtest_groups.svg" loading="lazy" alt="Crashes per site in the held-out years for five groups of sites, with what the blend and the model alone had said: the blend is close in every group"></div>
+    <p>Read the first row: a clean record at a high-on-paper curve was followed by 0.59 crashes per site,
+      1.8 times the state average and 4 times what other clean-record curves had. It was also only half
+      of what the model alone expected (1.16). Both halves of that sentence matter: about half of a clean
+      record at a high-on-paper curve is luck, and about half is real.</p>
+    <details class="more"><summary>The exact calculation: the main check</summary>
+      <table class="tbl">
+        <tr><th>Known at the end of the first period</th><th>Sites</th><th>Model alone said</th><th>Blend said</th><th>Happened</th><th>Had a crash</th></tr>
+        <tr><td>High on paper, 0 crashes</td><td>2,249</td><td>1.16</td><td>0.59</td><td>0.59</td><td>38% (said 39%)</td></tr><tr><td>High on paper, 1 crash</td><td>1,169</td><td>1.24</td><td>1.00</td><td>1.02</td><td>56% (said 55%)</td></tr><tr><td>High on paper, 2 or more crashes</td><td>1,357</td><td>1.50</td><td>2.54</td><td>2.44</td><td>77% (said 80%)</td></tr><tr><td>Looks ordinary, 0 crashes</td><td>35,828</td><td>0.20</td><td>0.13</td><td>0.15</td><td>12% (said 11%)</td></tr><tr><td>Looks ordinary, 2 or more crashes</td><td>1,806</td><td>0.42</td><td>1.42</td><td>1.32</td><td>56% (said 61%)</td></tr><tr><td>All sites</td><td>47,742</td><td>0.33</td><td>0.33</td><td>0.33</td><td>20% (said 20%)</td></tr>
+      </table>
+      <ul>
+        <li>Crashes per site in five years; a site is one direction into one curve. Two things about the later years
+          are taken as known: how traffic changed at each site, and one statewide number for the overall change in
+          crashes per vehicle (1.002). The two halves had 16,032 and 15,915 crashes.</li>
+        <li>Does the other direction help? Among the 2,249 quiet, high-on-paper sites, by the other direction's record:
+          <table class="tbl"><tr><th>Other direction, first period</th><th>Sites</th><th>Blend said</th><th>Happened</th></tr><tr><td>also 0 crashes</td><td>1,420</td><td>0.52</td><td>0.51</td></tr><tr><td>1 crash</td><td>501</td><td>0.63</td><td>0.69</td></tr><tr><td>2 or more</td><td>328</td><td>0.83</td><td>0.84</td></tr></table></li>
+        <li>Can the method sort the quiet list? The same sites in five equal groups by estimate, lowest to highest:
+          0.46, 0.54, 0.47, 0.61, 0.89 crashes per site happened (blend said 0.36, 0.46, 0.53, 0.64, 0.97). The order carries information, though
+          the middle is not finely sorted.</li>
+        <li>Which way of ranking finds the most future crashes? Crashes in the second period at the top sites picked
+          at the end of the first:
+          <table class="tbl"><tr><th>Ranked by</th><th>Top 500</th><th>Top 1,000</th><th>Top 2,500</th></tr><tr><td>Record alone</td><td>2,029</td><td>3,067</td><td>4,941</td></tr><tr><td>Model alone</td><td>1,162</td><td>2,062</td><td>3,932</td></tr><tr><td>Textbook blend</td><td>2,056</td><td>3,132</td><td>5,203</td></tr><tr><td>Blend used here</td><td>2,081</td><td>3,172</td><td>5,271</td></tr></table>
+          At the very top the record alone does nearly as well: there the record is strong evidence. The blend's
+          advantage is everywhere else, above all among the sites with no crash, which the record alone cannot tell
+          apart.</li>
+        <li>Overall prediction error (Poisson deviance, smaller is better): record alone 286,462, model alone
+          44,502, textbook blend 38,573, blend used here 37,653.</li>
+        <li>Is the level right across the range? Sites in ten equal groups from lowest to highest estimate; the blend
+          is within 21% in every group:
+          <table class="tbl"><tr><th>Tenth</th><th>Blend said</th><th>Happened</th><th>Said against happened</th></tr><tr><td>1</td><td>115</td><td>95</td><td>+21%</td></tr><tr><td>2</td><td>224</td><td>239</td><td>−6%</td></tr><tr><td>3</td><td>336</td><td>386</td><td>−13%</td></tr><tr><td>4</td><td>465</td><td>539</td><td>−14%</td></tr><tr><td>5</td><td>627</td><td>721</td><td>−13%</td></tr><tr><td>6</td><td>844</td><td>945</td><td>−11%</td></tr><tr><td>7</td><td>1,165</td><td>1,255</td><td>−7%</td></tr><tr><td>8</td><td>1,674</td><td>1,808</td><td>−7%</td></tr><tr><td>9</td><td>2,665</td><td>2,632</td><td>+1%</td></tr><tr><td>10</td><td>7,715</td><td>7,295</td><td>+6%</td></tr></table></li>
+      </ul>
+    </details>
+    <p><b>The same check, five other ways.</b> One split of the years is one test. The whole recipe was run on five
+      more: backwards, on alternating years, and with a shorter and two longer histories.</p>
+    <div class="fig"><img src="figures/backtest_splits.svg" loading="lazy" alt="Six ways of holding years out: in each, quiet high-on-paper sites had a crash about three times as often as other clean-record sites, close to what the method said"></div>
+    <p>In every split the quiet, high-on-paper curves had a crash about three times as often as other clean-record
+      curves, and the method's stated chance was within two percentage points of what happened.</p>
+    <details class="more"><summary>The exact calculation: other splits, other model forms, other crash windows</summary>
+      <table class="tbl">
+        <tr><th>Known years → held-out years</th><th>Sites</th><th>Method said: chance of a crash</th><th>Had a crash</th><th>Said / happened, per site</th><th>Other clean-record sites</th></tr>
+        <tr><td>2016–2020 → 2021–2025</td><td>2,249</td><td>39%</td><td>38%</td><td>0.59 / 0.59</td><td>12%</td></tr><tr><td>2021–2025 → 2016–2020</td><td>2,211</td><td>37%</td><td>37%</td><td>0.55 / 0.61</td><td>12%</td></tr><tr><td>even years → odd years</td><td>2,260</td><td>40%</td><td>39%</td><td>0.61 / 0.61</td><td>12%</td></tr><tr><td>2016–2018 → 2019–2021</td><td>2,838</td><td>31%</td><td>29%</td><td>0.43 / 0.41</td><td>9%</td></tr><tr><td>2016–2021 → 2022–2025</td><td>1,994</td><td>32%</td><td>30%</td><td>0.44 / 0.43</td><td>10%</td></tr><tr><td>2016–2022 → 2023–2025</td><td>1,831</td><td>25%</td><td>24%</td><td>0.32 / 0.31</td><td>7%</td></tr>
+      </table>
+      <p>The percentages differ between rows because the held-out periods have different lengths.</p>
+      <p>Other model forms, each fitted on the known years and judged on the held-out years. Prediction error of the
+        blend (smaller is better):</p>
+      <table class="tbl">
+        <tr><th>Model form</th><th>2016–2020 → 2021–2025</th><th>Backwards</th><th>Even → odd years</th></tr>
+        <tr><td>Used here</td><td>37,653</td><td>38,218</td><td>35,731</td></tr><tr><td>Without the straight before the curve</td><td>37,880</td><td>38,397</td><td>35,919</td></tr><tr><td>Straight length without regard to sharpness</td><td>37,692</td><td>38,330</td><td>35,794</td></tr><tr><td>Without grade</td><td>37,922</td><td>38,445</td><td>35,964</td></tr><tr><td>With county effects</td><td>37,390</td><td>37,796</td><td>35,292</td></tr>
+      </table>
+      <p>The straight before the curve and the grade both earn their place. County effects improve the held-out fit
+        by about 1%. They are still left out: a county term cannot tell a county with worse roads from a county whose
+        officers file or locate crashes differently, and "looks high on paper" is meant to be about the road.</p>
+      <p>Other crash-to-curve windows: the whole ranking rebuilt with narrower and wider windows than the 80 m and
+        30 m used.</p>
+      <table class="tbl">
+        <tr><th>Windows</th><th>Crashes</th><th>Top 300 curves still in the top 300</th><th>Quiet list</th><th>Quiet-list curves in both</th><th>Agreement of the full order</th></tr>
+        <tr><td>Narrow (50 m past the end, 15 m before the start)</td><td>29,826</td><td>277</td><td>1,242</td><td>1,121 of 1,193</td><td>0.99</td></tr><tr><td>Wide (120 m past the end, 50 m before the start)</td><td>33,714</td><td>284</td><td>1,127</td><td>1,066 of 1,193</td><td>0.99</td></tr>
+      </table>
+      <p>The order barely moves. Membership of the quiet list moves at the edges: a curve is "quiet" only while it
+        has no crash at all, so one crash counted or not counted flips it.</p>
+    </details>
+
+    <h2>The colors on the map</h2>
+    <p>With so few crashes at any one curve, luck plays a big part, so we never say a curve expects exactly 2.1
+      crashes. Each direction gets a range that we are 80% sure holds its true ten-year level. The color is the
+      bottom of that range, set against the state average of 0.67 lane departures per direction in ten years:
+      the level we are 90% sure the direction reaches. A curve takes the color of its higher direction.</p>
+    <table class="tbl">
+      <tr><th>Color</th><th>Meaning</th><th>Curves</th></tr>
+      <tr><td><span class="barsw" style="background:#7f0000"></span>30×</td><td>at least 30×</td><td>8</td></tr><tr><td><span class="barsw" style="background:#d7301f"></span>10×</td><td>at least 10×</td><td>122</td></tr><tr><td><span class="barsw" style="background:#fc8d59"></span>3×</td><td>at least 3×</td><td>763</td></tr><tr><td><span class="barsw" style="background:#fdbb84"></span>1×</td><td>at least 1× the state average</td><td>2,035</td></tr><tr><td><span class="barsw" style="background:#c9cdd2"></span>Unclear (too little data)</td><td>the range reaches both sides of the state average</td><td>10,781</td></tr><tr><td><span class="barsw" style="background:#4a90c2"></span>Below average</td><td>the whole range is under the state average</td><td>10,162</td></tr>
+    </table>
+    <p><b>Grey does not mean safe.</b> It means the curve's own record cannot settle which side of the average it is
+      on. 949 of the 1,193 quiet, but high on paper curves are grey: they are ringed on the map because
+      their shape and traffic, not their record, put them among the highest.</p>
+    <p>The colors count crashes, not crashes per vehicle, so busy roads come out higher. The count is where
+      treatment would prevent the most crashes.</p>
+    <details class="more"><summary>The exact calculation: color</summary>
+      <ul>
+        <li>"At least" = the 10% point and "at most" = the 90% point of the direction's ten-year level (the blend's
+          box above), each divided by the state average.</li>
+        <li>Blue if at most &lt; 1. Otherwise 30× if at least ≥ 30, 10× if ≥ 10, 3× if ≥ 3, 1× if ≥ 1. Otherwise grey
+          (at least &lt; 1 ≤ at most).</li>
+        <li>The steps 1×, 3×, 10×, 30× each multiply by about three; this is a design choice, the same as on the
+          animal-collision map.</li>
+      </ul>
+    </details>
+
+    <h2>Rankings</h2>
+    <p>Both lists show <b>one row per curve</b>, under the direction of travel with the higher estimate; ⇄ marks a
+      curve whose other direction would be listed as well. A curve is one place to visit.</p>
+    <p><b>Highest expected</b>: all 23,707 curves, ordered by the best estimate of lane departures in ten years
+      in the listed direction. These are places with a record and a reason. Of the first 500, 52 have
+      both directions among the first 500.</p>
+    <p><b>Quiet, but high on paper</b> (1,193 curves): a direction that is in the model's highest tenth (it expects at
+      least 1.54 crashes in ten years) and recorded none. Across the list the typical chance of at least one
+      crash in the next ten years is 50% (from 38% to 92%), against 16% for other
+      clean-record curves.</p>
+    <p><b>What the quiet list is.</b> A list of places where the absence of crashes is weak evidence of safety. It is
+      a list of places to look at.</p>
+    <p><b>What it is not.</b> A list of places that need treatment. Roughly half of each curve's quietness is real,
+      and for some the real part is the whole story: the curve may already have rumble strips, a guardrail,
+      high-friction surfacing, warning signs or a low advisory speed, none of which the model knows about. A site
+      visit or a look at the aerial image answers that; the data here cannot.</p>
+    <p class="muted">Kept off both lists, but still on the map with the reason in their box: directions where the road
+      before the curve is not known (324), and curves where the direction of travel rests on weaker
+      evidence (164).</p>
+
+
+    <h2>What the map cannot tell you</h2>
+    <ul>
+      <li><b>What is already installed.</b> No data on signs, rumble strips, barriers, surfacing, shoulder or lane
+        width, sight distance or speed. This is the main reason a quiet curve can be truly safe.</li>
+      <li>Only police-reported crashes on rural two-lane state highways are here. County roads have no statewide
+        traffic counts.</li>
+      <li>Traffic is split half and half by direction, and three of the ten years are filled in.</li>
+      <li>Road type comes from 2023 only: a road widened or reclassified before 2023 is left out for all ten years.</li>
+      <li>Curves are detected from a drawn line, not surveyed. Radius is good to the three classes, not to the metre.</li>
+      <li>Motorcycles cannot be separated: vehicle type was not downloaded. Several top curves are on well-known
+        motorcycle roads.</li>
+      <li>About 4% of crashes have no usable direction and count for neither direction.</li>
+      <li>Ten years ahead is an extrapolation. The checks looked three to five years ahead.</li>
+      <li>Each estimate is an average over curves like this one, not knowledge about this curve.</li>
+    </ul>
+
+    <details class="more"><summary>Every threshold and judgement call</summary>
+      <table class="tbl">
+        <tr><th>Choice</th><th>Value</th><th>Basis</th></tr>
+        <tr><td>"Looks high on paper"</td><td>the model's highest tenth</td><td>Round number. A stricter cut gives a shorter list with a higher chance per curve</td></tr>
+        <tr><td>"Quiet"</td><td>no crash in ten years</td><td>The state average is under one</td></tr>
+        <tr><td>Shape of the hidden differences</td><td>bell curve on the log scale</td><td>It matched the held-out years; the textbook shape did not</td></tr>
+        <tr><td>How much lasts</td><td>measured between odd and even years</td><td>The same recipe the six checks validated</td></tr>
+        <tr><td>County terms in the model</td><td>none</td><td>About 1% worse held-out fit; keeps "on paper" about the road</td></tr>
+        <tr><td>Range width</td><td>80% (color = 90%-sure floor)</td><td>Convention, as on the animal-collision map; not re-checked here</td></tr>
+        <tr><td>Color steps</td><td>1×, 3×, 10×, 30×</td><td>Design: steps of about ×3</td></tr>
+        <tr><td>A junction corner, not a curve</td><td>one drawn point turning more than 60°</td><td>Corners on photos turn 75–110°; real hairpins stay under 45°</td></tr>
+        <tr><td>Crash-to-curve windows</td><td>inside, 80 m past, 30 m before</td><td>Judgement; the order of curves does not depend on it (above)</td></tr>
+        <tr><td>Sharpness classes</td><td>150 m and 400 m</td><td>Radius from the centre-line is only reliable to class level</td></tr>
+        <tr><td>Classes of the straight</td><td>100, 200, 300, 800 m</td><td>Same breaks as the same-curve comparison</td></tr>
+        <tr><td>Bridge margin</td><td>20 m either side</td><td>Covers the approach fill and the 10 m elevation grid</td></tr>
+        <tr><td>Grades steeper than 15%</td><td>treated as unknown</td><td>Cut slopes and tunnels; a few real grades this steep are lost</td></tr>
+        <tr><td>Traffic not believed</td><td>more than 3× away from 2023</td><td>Catches mismatched sections</td></tr>
+        <tr><td>Learning what a letter means</td><td>5 reports, three quarters agreeing</td><td>Below that the direction is left blank</td></tr>
+        <tr><td>Weak-direction curves off the lists</td><td>half the crashes, at least two</td><td>Learned letters are right less often</td></tr>
+        <tr><td>List by count, not rate</td><td></td><td>Count is where treatment prevents the most crashes</td></tr>
+        <tr><td>One row per curve</td><td>the higher direction</td><td>A curve is one place to visit; both directions are in its box</td></tr>
+      </table>
+    </details>
+
+    <h2>Data and credits</h2>
+    <ul>
+      <li>Crashes: California Highway Patrol,
+        <a href="https://data.ca.gov/dataset/ccrs" target="_blank" rel="noopener">California Crash Reporting System (CCRS)</a>, data.ca.gov,
+        public domain. Coded fields only; no personal fields were downloaded.</li>
+      <li>Road centre-lines, postmiles and signed directions: California Department of Transportation (Caltrans),
+        <a href="https://data.ca.gov/dataset/state-highway-network-postmiles" target="_blank" rel="noopener">State Highway Network Postmiles</a>.
+        Bridges: Caltrans, <a href="https://data.ca.gov/dataset/state-highway-bridges" target="_blank" rel="noopener">State Highway Bridges</a>
+        (inventory of 12 March 2024). Both are published on data.ca.gov under the
+        <a href="https://opendefinition.org/licenses/cc-by/" target="_blank" rel="noopener">Creative Commons Attribution</a> licence.
+        <b>Changes made here:</b> the lines were joined into routes, the curves and the straights before them were worked
+        out from the lines, and only rural two-lane sections are shown; the bridges are used only to discard elevation
+        readings taken on a bridge. Caltrans does not warrant the accuracy of these data and does not endorse this map.
+        For the original data, go to Caltrans at the links above.</li>
+      <li>Road type and traffic by year: U.S. Department of Transportation, Federal Highway Administration, Office of
+        Highway Policy Information: Highway Performance Monitoring System (HPMS), California layers for the data years
+        2018, 2019, 2020 and 2022 to 2025 (Washington, DC). Public domain. The data come without warranty, and neither
+        FHWA nor the U.S. Government is liable for their use.</li>
+      <li>Elevation: U.S. Geological Survey, 3D Elevation Program.</li>
+      <li>Basemaps: OpenFreeMap, © OpenStreetMap contributors; imagery USGS The National Map (USDA NAIP).</li>
+    </ul>
+    <p class="fine">Data as of December 2026. Not an official product of any agency.</p>
+  </div>
+</div>
+
+<script>window.SITE = {"tiers":[{"label":"Below average","color":"#4a90c2","dark":true,"n":10162},{"label":"Unclear (too little data)","color":"#c9cdd2","dark":false,"n":10781},{"label":"1\u00d7","color":"#fdbb84","dark":false,"n":2035},{"label":"3\u00d7","color":"#fc8d59","dark":false,"n":763},{"label":"10\u00d7","color":"#d7301f","dark":true,"n":122},{"label":"30\u00d7","color":"#7f0000","dark":true,"n":8}],"counties":["Alameda","Alpine","Amador","Butte","Calaveras","Contra Costa","Colusa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Los Angeles","Lake","Lassen","Madera","Mendocino","Merced","Mono","Modoc","Monterey","Mariposa","Marin","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","Santa Barbara","San Bernardino","San Benito","Santa Clara","Santa Cruz","San Diego","San Francisco","Shasta","Sierra","Siskiyou","San Joaquin","San Luis Obispo","San Mateo","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"],"codes":["ALA","ALP","AMA","BUT","CAL","CC","COL","DN","ED","FRE","GLE","HUM","IMP","INY","KER","KIN","LA","LAK","LAS","MAD","MEN","MER","MNO","MOD","MON","MPA","MRN","NAP","NEV","ORA","PLA","PLU","RIV","SAC","SB","SBD","SBT","SCL","SCR","SD","SF","SHA","SIE","SIS","SJ","SLO","SM","SOL","SON","STA","SUT","TEH","TRI","TUL","TUO","VEN","YOL","YUB"],"heads":["direction not resolved","eastbound","northbound","northeast-bound","northwest-bound","southbound","southeast-bound","southwest-bound","westbound"],"flags":["","the road before the curve is not known (the mapped line starts here)","the direction of travel rests on weaker evidence at this curve"],"gnotes":["","","a bridge","reading not believed","no elevation"],"sharp":["sharp","medium","gentle"],"tan_labels":["under 100 m","100\u2013200 m","200\u2013300 m","300\u2013800 m","over 800 m"],"tan_edges":[100,200,300,800],"state_tan":[[[7958,55987.2],[2916,15395.4],[1394,5312.6],[991,4522.2],[496,2717.3]],[[4382,44332.7],[2832,25911.1],[1610,13016.0],[2106,15876.6],[933,8049.4]],[[1021,12622.7],[1084,15338.5],[660,9578.8],[1581,20390.8],[1650,18888.8]]],"years":"2016\u20132025","y0":2016,"ny":10,"avg":0.6692,"list_n":500,"quiet_n":1193,"curves":23871,"crashes":31947,"cutoff":1.536,"bt":{"n":"2,249","crash":"38%","said":"39%","other":"12%","first":"2016\u20132020","second":"2021\u20132025"},"sc":"1.42","private":false,"signs":null,"build":"1fec3b37f1"};</script>
+<script src="app.js?v=1fec3b37f1"></script>
+</body>
+</html>

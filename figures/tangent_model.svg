@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 344" font-family="system-ui, sans-serif" font-size="12">
+<rect width="820" height="344" fill="#ffffff"/>
+<text x="14" y="22" font-size="14" font-weight="600" fill="#191919">What the model learned: crashes against the straight before the curve</text>
+<text x="14" y="40" fill="#666666">Times as many lane departures as after a straight under 100 m, for the same traffic, curve shape and grade.</text>
+<text x="56" y="66" font-weight="600" fill="#191919">Sharp curve</text><text x="56" y="81" fill="#666666">radius under 150 m</text>
+<line x1="56" y1="282.0" x2="276" y2="282.0" stroke="#e3e3e3"/>
+<text x="48" y="286.0" text-anchor="end" fill="#666666">0×</text>
+<line x1="56" y1="239.77777777777777" x2="276" y2="239.77777777777777" stroke="#666666" stroke-dasharray="4 3"/>
+<text x="48" y="243.77777777777777" text-anchor="end" fill="#666666">1×</text>
+<line x1="56" y1="197.55555555555554" x2="276" y2="197.55555555555554" stroke="#e3e3e3"/>
+<text x="48" y="201.55555555555554" text-anchor="end" fill="#666666">2×</text>
+<line x1="56" y1="155.33333333333334" x2="276" y2="155.33333333333334" stroke="#e3e3e3"/>
+<text x="48" y="159.33333333333334" text-anchor="end" fill="#666666">3×</text>
+<line x1="56" y1="113.11111111111111" x2="276" y2="113.11111111111111" stroke="#e3e3e3"/>
+<text x="48" y="117.11111111111111" text-anchor="end" fill="#666666">4×</text>
+<line x1="83.5" y1="229.13777777777779" x2="83.5" y2="217.9488888888889" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Sharp curve, straight 100–200 m: 1.38× (95% range 1.25–1.52)</title></line>
+<circle cx="83.5" cy="223.8177777777778" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="92.5" y="227.8177777777778" fill="#191919">1.38</text>
+<text x="83.5" y="298" text-anchor="middle" fill="#666666">100–200</text>
+<line x1="138.5" y1="213.4311111111111" x2="138.5" y2="195.9088888888889" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Sharp curve, straight 200–300 m: 1.82× (95% range 1.62–2.04)</title></line>
+<circle cx="138.5" cy="205.15555555555557" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="147.5" y="209.15555555555557" fill="#191919">1.82</text>
+<text x="138.5" y="298" text-anchor="middle" fill="#666666">200–300</text>
+<line x1="193.5" y1="200.4688888888889" x2="193.5" y2="173.86888888888888" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Sharp curve, straight 300–800 m: 2.22× (95% range 1.93–2.56)</title></line>
+<circle cx="193.5" cy="188.09777777777776" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="202.5" y="192.09777777777776" fill="#191919">2.22</text>
+<text x="193.5" y="298" text-anchor="middle" fill="#666666">300–800</text>
+<line x1="248.5" y1="171.46222222222224" x2="248.5" y2="111.16888888888889" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Sharp curve, straight over 800 m: 3.25× (95% range 2.62–4.05)</title></line>
+<circle cx="248.5" cy="144.5666666666667" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="257.5" y="148.5666666666667" fill="#191919">3.25</text>
+<text x="248.5" y="298" text-anchor="middle" fill="#666666">over 800</text>
+<text x="166.0" y="314" text-anchor="middle" fill="#666666">straight before the curve, m</text>
+<text x="310" y="66" font-weight="600" fill="#191919">Medium curve</text><text x="310" y="81" fill="#666666">150–400 m</text>
+<line x1="310" y1="282.0" x2="530" y2="282.0" stroke="#e3e3e3"/>
+<line x1="310" y1="239.77777777777777" x2="530" y2="239.77777777777777" stroke="#666666" stroke-dasharray="4 3"/>
+<line x1="310" y1="197.55555555555554" x2="530" y2="197.55555555555554" stroke="#e3e3e3"/>
+<line x1="310" y1="155.33333333333334" x2="530" y2="155.33333333333334" stroke="#e3e3e3"/>
+<line x1="310" y1="113.11111111111111" x2="530" y2="113.11111111111111" stroke="#e3e3e3"/>
+<line x1="337.5" y1="239.39777777777778" x2="337.5" y2="233.23333333333335" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Medium curve, straight 100–200 m: 1.08× (95% range 1.01–1.16)</title></line>
+<circle cx="337.5" cy="236.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="346.5" y="240.4" fill="#191919">1.08</text>
+<text x="337.5" y="298" text-anchor="middle" fill="#666666">100–200</text>
+<line x1="392.5" y1="235.4711111111111" x2="392.5" y2="227.0688888888889" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Medium curve, straight 200–300 m: 1.20× (95% range 1.10–1.30)</title></line>
+<circle cx="392.5" cy="231.4177777777778" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="401.5" y="235.4177777777778" fill="#191919">1.20</text>
+<text x="392.5" y="298" text-anchor="middle" fill="#666666">200–300</text>
+<line x1="447.5" y1="226.94222222222223" x2="447.5" y2="216.80888888888887" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Medium curve, straight 300–800 m: 1.42× (95% range 1.30–1.54)</title></line>
+<circle cx="447.5" cy="222.08666666666667" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="456.5" y="226.08666666666667" fill="#191919">1.42</text>
+<text x="447.5" y="298" text-anchor="middle" fill="#666666">300–800</text>
+<line x1="502.5" y1="211.86888888888888" x2="502.5" y2="191.81333333333333" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Medium curve, straight over 800 m: 1.88× (95% range 1.66–2.14)</title></line>
+<circle cx="502.5" cy="202.45333333333332" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="511.5" y="206.45333333333332" fill="#191919">1.88</text>
+<text x="502.5" y="298" text-anchor="middle" fill="#666666">over 800</text>
+<text x="420.0" y="314" text-anchor="middle" fill="#666666">straight before the curve, m</text>
+<text x="564" y="66" font-weight="600" fill="#191919">Gentle curve</text><text x="564" y="81" fill="#666666">over 400 m</text>
+<line x1="564" y1="282.0" x2="784" y2="282.0" stroke="#e3e3e3"/>
+<line x1="564" y1="239.77777777777777" x2="784" y2="239.77777777777777" stroke="#666666" stroke-dasharray="4 3"/>
+<line x1="564" y1="197.55555555555554" x2="784" y2="197.55555555555554" stroke="#e3e3e3"/>
+<line x1="564" y1="155.33333333333334" x2="784" y2="155.33333333333334" stroke="#e3e3e3"/>
+<line x1="564" y1="113.11111111111111" x2="784" y2="113.11111111111111" stroke="#e3e3e3"/>
+<line x1="591.5" y1="242.35333333333332" x2="591.5" y2="232.98" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Gentle curve, straight 100–200 m: 1.04× (95% range 0.94–1.16)</title></line>
+<circle cx="591.5" cy="237.92" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="600.5" y="241.92" fill="#191919">1.04</text>
+<text x="591.5" y="298" text-anchor="middle" fill="#666666">100–200</text>
+<line x1="646.5" y1="245.73111111111112" x2="646.5" y2="235.34444444444443" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Gentle curve, straight 200–300 m: 0.97× (95% range 0.86–1.10)</title></line>
+<circle cx="646.5" cy="240.87555555555556" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="655.5" y="244.87555555555556" fill="#191919">0.97</text>
+<text x="646.5" y="298" text-anchor="middle" fill="#666666">200–300</text>
+<line x1="701.5" y1="240.2422222222222" x2="701.5" y2="230.32" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Gentle curve, straight 300–800 m: 1.10× (95% range 0.99–1.22)</title></line>
+<circle cx="701.5" cy="235.55555555555554" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="710.5" y="239.55555555555554" fill="#191919">1.10</text>
+<text x="701.5" y="298" text-anchor="middle" fill="#666666">300–800</text>
+<line x1="756.5" y1="232.38888888888889" x2="756.5" y2="219.38444444444443" stroke="#257de0" stroke-width="2" stroke-linecap="round"><title>Gentle curve, straight over 800 m: 1.32× (95% range 1.18–1.48)</title></line>
+<circle cx="756.5" cy="226.26666666666665" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="765.5" y="230.26666666666665" fill="#191919">1.32</text>
+<text x="756.5" y="298" text-anchor="middle" fill="#666666">over 800</text>
+<text x="674.0" y="314" text-anchor="middle" fill="#666666">straight before the curve, m</text>
+<text x="56" y="336" fill="#666666">Dashed: same as after a straight under 100 m. Bars: 95% range. Signs of risk across curves, not effects.</text>
+</svg>

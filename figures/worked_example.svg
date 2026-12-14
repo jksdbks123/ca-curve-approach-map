@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" font-family="system-ui, sans-serif" font-size="12">
+<rect width="820" height="264" fill="#ffffff"/>
+<text x="14" y="22" font-size="14" font-weight="600" fill="#191919">One curve, two directions: SR-154, postmile 27.13</text>
+<text x="14" y="40" fill="#666666">Lane departures in ten years: what curves like it usually have, what this one had, and the estimate in between.</text>
+<circle cx="256" cy="59" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/><text x="267" y="63" fill="#191919">model alone</text>
+<rect x="354" y="51" width="3" height="16" fill="#191919"/><text x="363" y="63" fill="#191919">recorded</text>
+<line x1="434" y1="59" x2="464" y2="59" stroke="#257de0" stroke-width="6" stroke-linecap="round" opacity=".35"/><circle cx="449" cy="59" r="5" fill="#257de0"/><text x="474" y="63" fill="#191919">best estimate and its 80% range</text>
+<line x1="250.0" y1="86" x2="250.0" y2="216" stroke="#e3e3e3"/>
+<text x="250.0" y="232" text-anchor="middle" fill="#666666">0</text>
+<line x1="328.15077174831526" y1="86" x2="328.15077174831526" y2="216" stroke="#e3e3e3"/>
+<text x="328.15077174831526" y="232" text-anchor="middle" fill="#666666">2</text>
+<line x1="406.30154349663053" y1="86" x2="406.30154349663053" y2="216" stroke="#e3e3e3"/>
+<text x="406.30154349663053" y="232" text-anchor="middle" fill="#666666">4</text>
+<line x1="484.4523152449458" y1="86" x2="484.4523152449458" y2="216" stroke="#e3e3e3"/>
+<text x="484.4523152449458" y="232" text-anchor="middle" fill="#666666">6</text>
+<line x1="562.6030869932611" y1="86" x2="562.6030869932611" y2="216" stroke="#e3e3e3"/>
+<text x="562.6030869932611" y="232" text-anchor="middle" fill="#666666">8</text>
+<line x1="640.7538587415763" y1="86" x2="640.7538587415763" y2="216" stroke="#e3e3e3"/>
+<text x="640.7538587415763" y="232" text-anchor="middle" fill="#666666">10</text>
+<line x1="718.9046304898916" y1="86" x2="718.9046304898916" y2="216" stroke="#e3e3e3"/>
+<text x="718.9046304898916" y="232" text-anchor="middle" fill="#666666">12</text>
+<line x1="276.1492482269863" y1="86" x2="276.1492482269863" y2="216" stroke="#666666" stroke-dasharray="4 3"/>
+<text x="238" y="110" text-anchor="end" font-weight="600" fill="#191919">Southeast-bound</text>
+<text x="238" y="125" text-anchor="end" fill="#666666">left curve after 345 m of straight</text>
+<text x="238" y="140" text-anchor="end" fill="#666666">4.3% downhill</text>
+<line x1="313.6875506092661" y1="118" x2="444.5750521225377" y2="118" stroke="#257de0" stroke-width="8" stroke-linecap="round" opacity=".35"><title>southeast-bound: best estimate 3.15, 80% range 1.6–5.0</title></line>
+<rect x="248.5" y="103" width="3" height="30" fill="#191919"><title>southeast-bound: 0 recorded</title></rect>
+<circle cx="575.3220152333922" cy="118" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"><title>southeast-bound: the model alone expects 8.3</title></circle>
+<circle cx="373.04894698115044" cy="118" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="373.04894698115044" y="106" text-anchor="middle" fill="#191919" font-weight="600">3.1</text>
+<text x="238" y="172" text-anchor="end" font-weight="600" fill="#191919">Northwest-bound</text>
+<text x="238" y="187" text-anchor="end" fill="#666666">right curve after 55 m of straight</text>
+<text x="238" y="202" text-anchor="end" fill="#666666">3.4% uphill</text>
+<line x1="449.16559963192435" y1="180" x2="710.9246141258424" y2="180" stroke="#257de0" stroke-width="8" stroke-linecap="round" opacity=".35"><title>northwest-bound: best estimate 8.09, 80% range 5.1–11.8</title></line>
+<rect x="678.3292446157341" y="165" width="3" height="30" fill="#191919"><title>northwest-bound: 11 recorded</title></rect>
+<circle cx="363.53852680563807" cy="180" r="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"><title>northwest-bound: the model alone expects 2.9</title></circle>
+<circle cx="565.9907437709193" cy="180" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="565.9907437709193" y="168" text-anchor="middle" fill="#191919" font-weight="600">8.1</text>
+<text x="250" y="256" fill="#666666">Dashed line: state average, 0.67 per direction in ten years.</text>
+</svg>

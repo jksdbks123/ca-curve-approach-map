@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 384" font-family="system-ui, sans-serif" font-size="12">
+<rect width="820" height="384" fill="#ffffff"/>
+<text x="14" y="22" font-size="14" font-weight="600" fill="#191919">Sites that look high on paper with a clean record: share that then had a crash</text>
+<text x="14" y="40" fill="#666666">Six ways of splitting the ten years into "known" and "held out". Everything is fitted on the known years only.</text>
+<rect x="290" y="50" width="22" height="10" rx="2" fill="#257de0"/><text x="318" y="59" fill="#191919">had a crash</text>
+<rect x="402" y="47" width="3" height="16" fill="#191919"/><text x="411" y="59" fill="#191919">method said</text>
+<rect x="498" y="52" width="22" height="6" rx="2" fill="#9a9a9a"/><text x="526" y="59" fill="#191919">other clean-record sites</text>
+<line x1="290.0" y1="70" x2="290.0" y2="338" stroke="#e3e3e3"/>
+<text x="290.0" y="354" text-anchor="middle" fill="#666666">0%</text>
+<line x1="363.33333333333337" y1="70" x2="363.33333333333337" y2="338" stroke="#e3e3e3"/>
+<text x="363.33333333333337" y="354" text-anchor="middle" fill="#666666">10%</text>
+<line x1="436.6666666666667" y1="70" x2="436.6666666666667" y2="338" stroke="#e3e3e3"/>
+<text x="436.6666666666667" y="354" text-anchor="middle" fill="#666666">20%</text>
+<line x1="510.0" y1="70" x2="510.0" y2="338" stroke="#e3e3e3"/>
+<text x="510.0" y="354" text-anchor="middle" fill="#666666">30%</text>
+<line x1="583.3333333333334" y1="70" x2="583.3333333333334" y2="338" stroke="#e3e3e3"/>
+<text x="583.3333333333334" y="354" text-anchor="middle" fill="#666666">40%</text>
+<line x1="656.6666666666667" y1="70" x2="656.6666666666667" y2="338" stroke="#e3e3e3"/>
+<text x="656.6666666666667" y="354" text-anchor="middle" fill="#666666">50%</text>
+<line x1="730.0" y1="70" x2="730.0" y2="338" stroke="#e3e3e3"/>
+<text x="730.0" y="354" text-anchor="middle" fill="#666666">60%</text>
+<text x="280" y="89" text-anchor="end" fill="#191919">2016-2020 &#8594; 2021-2025</text>
+<text x="280" y="104" text-anchor="end" fill="#666666">(the main backtest, 2,249 sites)</text>
+<path d="M290,80 h271.73333333333335 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-271.73333333333335 z" fill="#257de0"><title>2016-2020 -> 2021-2025 (the main backtest): 38% had a crash; the method said 39%; other clean-record sites 12%</title></path>
+<path d="M290,101 h85.73333333333335 a3,3 0 0 1 3,3 a3,3 0 0 1 -3,3 h-85.73333333333335 z" fill="#9a9a9a"/>
+<rect x="573.7666666666667" y="76" width="3" height="26" fill="#191919"/>
+<text x="587.2666666666667" y="94" fill="#191919">38%</text>
+<text x="386.73333333333335" y="109" fill="#666666" font-size="11">12%</text>
+<text x="280" y="133" text-anchor="end" fill="#191919">2021-2025 &#8594; 2016-2020</text>
+<text x="280" y="148" text-anchor="end" fill="#666666">(backwards, 2,211 sites)</text>
+<path d="M290,124 h269.5333333333333 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-269.5333333333333 z" fill="#257de0"><title>2021-2025 -> 2016-2020 (backwards): 37% had a crash; the method said 37%; other clean-record sites 12%</title></path>
+<path d="M290,145 h88.66666666666669 a3,3 0 0 1 3,3 a3,3 0 0 1 -3,3 h-88.66666666666669 z" fill="#9a9a9a"/>
+<rect x="557.6333333333333" y="120" width="3" height="26" fill="#191919"/>
+<text x="575.5333333333333" y="138" fill="#191919">37%</text>
+<text x="389.6666666666667" y="153" fill="#666666" font-size="11">12%</text>
+<text x="280" y="177" text-anchor="end" fill="#191919">even years &#8594; odd years</text>
+<text x="280" y="192" text-anchor="end" fill="#666666">(2,260 sites)</text>
+<path d="M290,168 h281.26666666666665 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-281.26666666666665 z" fill="#257de0"><title>even years -> odd years: 39% had a crash; the method said 40%; other clean-record sites 12%</title></path>
+<path d="M290,189 h87.19999999999999 a3,3 0 0 1 3,3 a3,3 0 0 1 -3,3 h-87.19999999999999 z" fill="#9a9a9a"/>
+<rect x="581.8333333333334" y="164" width="3" height="26" fill="#191919"/>
+<text x="595.3333333333334" y="182" fill="#191919">39%</text>
+<text x="388.2" y="197" fill="#666666" font-size="11">12%</text>
+<text x="280" y="221" text-anchor="end" fill="#191919">2016-2018 &#8594; 2019-2021</text>
+<text x="280" y="236" text-anchor="end" fill="#666666">(short history, 2,838 sites)</text>
+<path d="M290,212 h208.66666666666663 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-208.66666666666663 z" fill="#257de0"><title>2016-2018 -> 2019-2021 (short history): 29% had a crash; the method said 31%; other clean-record sites 9%</title></path>
+<path d="M290,233 h63.0 a3,3 0 0 1 3,3 a3,3 0 0 1 -3,3 h-63.0 z" fill="#9a9a9a"/>
+<rect x="512.9" y="208" width="3" height="26" fill="#191919"/>
+<text x="526.4" y="226" fill="#191919">29%</text>
+<text x="364.0" y="241" fill="#666666" font-size="11">9%</text>
+<text x="280" y="265" text-anchor="end" fill="#191919">2016-2021 &#8594; 2022-2025</text>
+<text x="280" y="280" text-anchor="end" fill="#666666">(1,994 sites)</text>
+<path d="M290,256 h216.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-216.0 z" fill="#257de0"><title>2016-2021 -> 2022-2025: 30% had a crash; the method said 32%; other clean-record sites 10%</title></path>
+<path d="M290,277 h66.66666666666669 a3,3 0 0 1 3,3 a3,3 0 0 1 -3,3 h-66.66666666666669 z" fill="#9a9a9a"/>
+<rect x="521.7" y="252" width="3" height="26" fill="#191919"/>
+<text x="535.2" y="270" fill="#191919">30%</text>
+<text x="367.6666666666667" y="285" fill="#666666" font-size="11">10%</text>
+<text x="280" y="309" text-anchor="end" fill="#191919">2016-2022 &#8594; 2023-2025</text>
+<text x="280" y="324" text-anchor="end" fill="#666666">(long history, 1,831 sites)</text>
+<path d="M290,300 h171.26666666666665 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-171.26666666666665 z" fill="#257de0"><title>2016-2022 -> 2023-2025 (long history): 24% had a crash; the method said 25%; other clean-record sites 7%</title></path>
+<path d="M290,321 h49.80000000000001 a3,3 0 0 1 3,3 a3,3 0 0 1 -3,3 h-49.80000000000001 z" fill="#9a9a9a"/>
+<rect x="471.83333333333337" y="296" width="3" height="26" fill="#191919"/>
+<text x="485.33333333333337" y="314" fill="#191919">24%</text>
+<text x="350.8" y="329" fill="#666666" font-size="11">7%</text>
+</svg>
